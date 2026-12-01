@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the history of machine learning, deep learning, and reinforcement learning through landmark papers and interactive equations.">
+  <meta name="theme-color" content="#100f0e">
+  <title>EquationResearch — The evolution of learning</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#timeline">Skip to timeline</a>
+  <header class="bar">
+    <div class="shell header">
+      <a class="brand" href="#top"><span aria-hidden="true">∑</span> EquationResearch</a>
+      <nav aria-label="Main navigation">
+        <a href="#timeline">Timeline</a><a href="#fields">Fields</a><a href="#lab">Equation lab</a><a href="#reading">Reading</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section aria-labelledby="hero-title" class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE MACHINE LEARNING ARCHIVE</p>
+        <h1 id="hero-title">The evolution<br>of <em>learning.</em></h1>
+        <p class="lede">From the first artificial neuron to models trained to reason. Explore the ideas, equations, and experiments that shaped machine learning.</p>
+        <div class="actions"><a class="button primary" href="#timeline">Explore the timeline</a><a class="button" href="#lab">Open equation lab</a></div>
+      </div>
+      <figure class="surface">
+        <div class="figure-head"><span>LOSS LANDSCAPE</span><span>z = L(w₁, w₂)</span></div>
+        <canvas id="surface" role="img" aria-label="Illustrative three-dimensional wireframe of a loss surface with valleys and ridges"></canvas>
+        <figcaption>An illustrative loss surface over two parameters.</figcaption>
+      </figure>
+    </section>
+    <div class="stats-wrap"><div class="shell stats">
+      <div><strong>1943–2026</strong><span>HISTORY COVERED</span></div>
+      <div><strong id="milestone-total">—</strong><span>RESEARCH MILESTONES</span></div>
+      <div><strong>3</strong><span>FIELDS OF STUDY</span></div>
+      <div><strong>Dec 2026</strong><span>EDITORIAL SNAPSHOT</span></div>
+    </div></div>
+    <section class="shell section" id="timeline">
+      <p class="eyebrow"><span></span> RESEARCH TIMELINE</p>
+      <h2>Ideas that changed the field</h2>
+      <p class="muted">Follow the research from early learning rules to foundation models and reasoning systems.</p>
+      <div class="filters">
+        <div class="chips" aria-label="Filter by field">
+          <button type="button" data-field="All" aria-pressed="true">All fields</button><button type="button" data-field="ML" aria-pressed="false">Machine learning</button><button type="button" data-field="DL" aria-pressed="false">Deep learning</button><button type="button" data-field="RL" aria-pressed="false">Reinforcement learning</button>
+        </div>
+        <label class="search"><span class="visually-hidden">Search milestones</span><input type="search" placeholder="Search milestones…" id="search"></label>
+      </div>
+      <div class="results"><p id="result-count" role="status"></p><label>Order <select id="order"><option value="asc">Oldest first</option><option value="desc">Newest first</option></select></label></div>
+      <div id="milestones"></div>
+      <button type="button" class="button" id="more" hidden>Show more milestones</button>
+      <noscript><p>Enable JavaScript to browse the milestone archive and use the equation lab.</p></noscript>
+    </section>
+    <section class="band" id="fields"><div class="shell section">
+      <p class="eyebrow"><span></span> FIELDS OF STUDY</p><h2>Three ways to study learning</h2>
+      <div class="cards">
+        <article><b class="tag ml">ML</b><h3>Machine learning</h3><p>Models learn patterns from data. Supervised methods use labels, while unsupervised methods look for structure such as clusters or latent factors.</p><button class="text-button" type="button" data-jump="ML">Browse ML milestones</button></article>
+        <article><b class="tag dl">DL</b><h3>Deep learning</h3><p>Neural networks learn successive representations. Convolutions, recurrence, and attention encode different assumptions about how information relates.</p><button class="text-button" type="button" data-jump="DL">Browse DL milestones</button></article>
+        <article><b class="tag rl">RL</b><h3>Reinforcement learning</h3><p>An agent chooses actions and learns from rewards over time. Central questions include exploration, credit assignment, and how to evaluate a policy.</p><button class="text-button" type="button" data-jump="RL">Browse RL milestones</button></article>
+      </div>
+    </div></section>
+    <section class="shell section" id="lab">
+      <p class="eyebrow"><span></span> EQUATION LAB</p><h2>Change a parameter. See what happens.</h2>
+      <p class="muted">Three small experiments connect the math to the way models learn.</p>
+      <div class="lab-grid">
+        <div class="lab-controls">
+          <label for="experiment">Experiment</label><select id="experiment"><option value="gradient">Gradient descent · ML</option><option value="softmax">Softmax temperature · DL</option><option value="discount">Discounted return · RL</option></select>
+          <h3 id="formula"></h3><p id="explanation" class="muted"></p>
+          <label for="parameter"><span id="parameter-name"></span> <output id="parameter-value" for="parameter"></output></label><input id="parameter" type="range">
+          <p id="readout"></p>
+        </div>
+        <figure class="chart"><canvas id="experiment-plot" role="img" aria-label="Plot of the selected experiment"></canvas><figcaption id="plot-caption"></figcaption></figure>
+      </div>
+    </section>
+    <section class="band" id="reading"><div class="shell section">
+      <p class="eyebrow"><span></span> READING ROOM</p><h2>Go deeper with the originals</h2>
+      <p class="muted">The timeline links directly to landmark papers and research reports. These books and courses cover the ideas between milestones.</p>
+      <div class="cards reading">
+        <article><b class="tag ml">ML</b><h3>Statistical learning</h3><p>Regression, classification, resampling, and unsupervised methods with examples.</p><a href="https://www.statlearning.com/">An Introduction to Statistical Learning</a></article>
+        <article><b class="tag dl">DL</b><h3>Neural networks</h3><p>Mathematical foundations, optimization, architectures, and representation learning.</p><a href="https://www.deeplearningbook.org/">Deep Learning</a></article>
+        <article><b class="tag rl">RL</b><h3>Learning from rewards</h3><p>Bandits, Markov decision processes, temporal difference learning, and policy gradients.</p><a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction</a></article>
+      </div>
+    </div></section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#top"><span aria-hidden="true">∑</span> EquationResearch</a><p>A curated research history · December 2026</p><a href="https://github.com/NJROzzy/Perceptron">GitHub</a></footer>
+</body>
+</html>
