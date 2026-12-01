@@ -42,3 +42,59 @@
 @media (max-width: 760px) {
   .rl-hero, .rl-cards, .rl-lab { grid-template-columns: 1fr; }
 }
+
+.learning-cards article { border-top: 2px solid #d2b3ff; }
+.learning-cards article:nth-child(2) { border-top-color: #ffab7c; }
+.learning-cards article:nth-child(3) { border-top-color: #8dddd0; }
+.learning-signal { color: var(--accent); font: 14px/1.4 var(--mono); }
+.rover-console {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.rover-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas: "start pickup . ." "start aisle ramp delivery";
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background-color: #151210;
+  background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.rover-node {
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid #6c5140;
+  background: #211711;
+  border-radius: 4px;
+  text-align: center;
+}
+.rover-node span { color: var(--muted); font-size: 14px; }
+.rover-node.visited { background: #19302b; border-color: #8dddd0; }
+[data-state=start] { grid-area: start; }
+[data-state=pickup] { grid-area: pickup; }
+[data-state=aisle] { grid-area: aisle; }
+[data-state=ramp] { grid-area: ramp; }
+[data-state=delivery] { grid-area: delivery; }
+.rover-interface { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 20px; }
+.rover-controls { display: grid; gap: 6px; align-content: start; }
+.rover-controls input { width: 100%; accent-color: var(--accent); }
+.rover-controls output { color: var(--accent); font-family: var(--mono); padding-left: 6px; }
+.rover-controls .actions { margin-top: 9px; }
+.rover-status { padding: 12px 20px; border-top: 1px solid var(--line); color: var(--muted); }
+.rover-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.robot-videos article { padding: 0; overflow: hidden; }
+.robot-videos iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+.robot-note { padding: 18px; }
+.robot-note a { color: var(--accent); font-size: 14px; }
+@media (max-width: 680px) {
+  .rover-interface, .rover-notes { grid-template-columns: 1fr; }
+  .rover-map { gap: 5px; padding: 10px; }
+  .rover-node { padding: 4px 2px; }
+  .rover-node strong, .rover-node span { font-size: 13px; }
+}

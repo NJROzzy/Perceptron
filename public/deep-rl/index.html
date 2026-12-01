@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/deep-rl/rl.css">
   <script type="module" src="/deep-rl/rl.js"></script>
+  <script type="module" src="/deep-rl/rover.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -19,10 +20,10 @@
   <main id="main">
     <section class="shell rl-hero">
       <div>
-        <p class="eyebrow"><span></span> AI ALGORITHMS II · WEEK 14</p>
-        <h1>Deep reinforcement <em>learning.</em></h1>
-        <p class="lede">How does an agent learn which action mattered when the reward arrives several decisions later?</p>
-        <div class="actions"><a class="button primary" href="#dqn-lab">Try a DQN update</a><a class="button" href="#learning-loop">Start with the learning loop</a></div>
+        <p class="eyebrow"><span></span> MACHINE LEARNING · AI ALGORITHMS II</p>
+        <h1>How machines <em>learn to act.</em></h1>
+        <p class="lede">Supervised learning learns from labeled examples. Unsupervised learning finds structure in data. Reinforcement learning learns which actions to take by experiencing their consequences.</p>
+        <div class="actions"><a class="button primary" href="#rover-lab">Train the rover</a><a class="button" href="#robot-videos">Watch the robots</a></div>
       </div>
       <figure class="loop-panel">
         <ol>
@@ -30,8 +31,56 @@
           <li><code>aₜ</code><span>Choose an action</span></li>
           <li><code>rₜ₊₁, sₜ₊₁</code><span>Receive a reward and next state</span></li>
         </ol>
-        <figcaption>The action changes which experience the agent can learn from next.</figcaption>
+        <figcaption>In reinforcement learning, the action changes what the agent gets to learn from next.</figcaption>
       </figure>
+    </section>
+
+    <section class="band" id="learning-types"><div class="shell section rl-content">
+      <h2>One robot, three ways to learn</h2>
+      <p>Imagine a rover sorting cargo in a warehouse. The task determines what kind of learning signal you can give it.</p>
+      <div class="cards learning-cards">
+        <article><p class="learning-signal">Labeled examples</p><h3>Supervised</h3><p>Show the rover images labeled <em>box</em>, <em>pallet</em>, or <em>person</em>. A model learns to predict those labels on new images.</p></article>
+        <article><p class="learning-signal">Unlabeled observations</p><h3>Unsupervised</h3><p>Give it unlabeled sensor readings. A model groups similar scans, revealing recurring patterns such as open aisles and dense shelves.</p></article>
+        <article><p class="learning-signal">Rewards from interaction</p><h3>Reinforcement</h3><p>Let it choose where to drive. Give it a reward for delivering cargo. Over repeated trips, it learns which decisions tend to lead to successful deliveries.</p></article>
+      </div>
+      <p class="rl-after-cards">A single robot can use all three. A supervised detector can recognize an obstacle while a learned policy decides how to steer around it.</p>
+    </div></section>
+
+    <section class="shell section rl-content" id="rover-lab">
+      <p class="eyebrow"><span></span> INTERACTIVE EXPERIMENT</p>
+      <h2>What RL actually learns</h2>
+      <p>A policy is the agent’s rule for choosing actions. Train this rover and watch its estimates change as it tries two routes. The nearby pickup ends the trip with +2. The delivery route earns +8 after two more actions and pays nothing along the way.</p>
+      <div class="rover-console">
+        <div class="rover-map" aria-label="Map of the short pickup route and longer delivery route">
+          <div class="rover-node" data-state="start"><strong>Depot</strong><span>Choose a route</span></div>
+          <div class="rover-node" data-state="pickup"><strong>Pickup</strong><span>+2 · end</span></div>
+          <div class="rover-node" data-state="aisle"><strong>Aisle</strong><span>0 on arrival</span></div>
+          <div class="rover-node" data-state="ramp"><strong>Ramp</strong><span>0 on arrival</span></div>
+          <div class="rover-node" data-state="delivery"><strong>Delivery</strong><span>+8 · end</span></div>
+        </div>
+        <div class="rover-interface">
+          <div class="rover-controls" hidden>
+            <label for="rover-gamma">Discount γ <output id="rover-gamma-value" for="rover-gamma">0.90</output></label>
+            <input id="rover-gamma" type="range" min="0" max="1" step="0.05" value="0.9">
+            <label for="rover-epsilon">Exploration ε <output id="rover-epsilon-value" for="rover-epsilon">0.30</output></label>
+            <input id="rover-epsilon" type="range" min="0" max="1" step="0.05" value="0.3">
+            <div class="actions"><button id="rover-step" class="button" type="button">Train 1 episode</button><button id="rover-run" class="button primary" type="button">Train 200 episodes</button><button id="rover-reset" class="button" type="button">Reset</button></div>
+          </div>
+          <dl class="rl-results">
+            <div><dt>Episodes</dt><dd id="rover-episodes">0</dd></div>
+            <div><dt>Greedy choice at depot</dt><dd id="rover-choice">Pickup</dd></div>
+            <div><dt>Estimated pickup return</dt><dd id="rover-pickup">0.00</dd></div>
+            <div><dt>Estimated delivery return</dt><dd id="rover-delivery">0.00</dd></div>
+          </dl>
+        </div>
+        <p class="rover-status" id="rover-status" role="status">The estimates start at zero. Ties choose pickup.</p>
+        <noscript><p>Enable JavaScript to train the rover.</p></noscript>
+      </div>
+      <div class="cards rover-notes">
+        <article><h3>What experience changes</h3><p>The rover updates a table of action values after each transition using Q-learning. A successful delivery first raises the value at the end of the route. Subsequent visits propagate that information back toward the depot.</p></article>
+        <article><h3>Try changing what matters</h3><p>With ε = 0, the rover keeps choosing pickup from its initial tie. With ε = 0.30, it sometimes explores the delivery route. Compare training at γ = 0.90 and γ = 0.25. Changing the discount resets the estimates for a clean comparison.</p></article>
+      </div>
+      <p class="rl-after-cards">This rover has a tiny state space, so a table is enough. In deep RL, a neural network can represent a value function or a policy when the inputs include images or many sensor readings.</p>
     </section>
 
     <section class="band" id="learning-loop"><div class="shell section rl-content">
@@ -99,6 +148,26 @@ optimizer.step()</code></pre>
       </div>
       <p class="rl-after-cards">On-policy methods use experience from the policy being improved, or account for limited changes from the policy that collected it. Off-policy methods can learn from another behavior policy. The choice affects how experience can be reused.</p>
     </section>
+
+    <section class="band" id="robot-videos"><div class="shell section rl-content">
+      <p class="eyebrow"><span></span> ROBOTICS VIDEO ROOM</p>
+      <h2>Watch a learned policy at work</h2>
+      <p>Look for the behavior that has to hold together across many actions, such as keeping a grip while turning a cube or keeping balance while stepping toward a ball.</p>
+      <div class="cards robot-videos">
+        <article>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/I44_zbEwz_w" title="Boston Dynamics Atlas walking, running, and crawling" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <div class="robot-note"><p class="learning-signal">Boston Dynamics &amp; RAI Institute</p><h3>Atlas in motion</h3><p>Watch how a whole-body policy coordinates contact and balance as Atlas changes gaits. Human motion capture and animation provided references.</p><a href="https://www.youtube.com/watch?v=I44_zbEwz_w">Watch on YouTube</a> · <a href="https://bostondynamics.com/video/walk-run-crawl-rl-fun/">Project notes</a></div>
+        </article>
+        <article>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/MwR9CAIPnXk" title="Google DeepMind robots playing soccer" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <div class="robot-note"><p class="learning-signal">Google DeepMind</p><h3>Robot soccer</h3><p>Watch walking, turning, and kicking come together under pressure from another robot. The study trained policies in simulation and tested them on real robots.</p><a href="https://www.youtube.com/watch?v=MwR9CAIPnXk">Watch on YouTube</a> · <a href="https://deepmind.google/research/publications/31284/">Research paper</a></div>
+        </article>
+        <article>
+          <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/x4O8pojMF0w" title="OpenAI robot hand manipulating a Rubik’s Cube" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <div class="robot-note"><p class="learning-signal">OpenAI</p><h3>One-handed Rubik’s Cube</h3><p>Watch the hand reposition and turn the cube. The project varied the simulation during training to help the learned manipulation policy transfer to hardware.</p><a href="https://www.youtube.com/watch?v=x4O8pojMF0w">Watch on YouTube</a> · <a href="https://arxiv.org/abs/1910.07113">Research paper</a></div>
+        </article>
+      </div>
+    </div></section>
 
     <section class="band" id="evaluation"><div class="shell section rl-content">
       <h2>How to tell if the agent learned</h2>
