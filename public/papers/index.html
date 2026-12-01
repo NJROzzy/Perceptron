@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Interactive close readings of 18 AI Algorithms II papers, tutorials, and surveys.">
+  <meta name="theme-color" content="#100f0e">
+  <title>Paper Arguments — EquationResearch</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/papers/deck.css">
+  <script type="module" src="/papers/deck.js"></script>
+</head>
+<body>
+  <a class="skip" href="#paper-deck">Skip to paper deck</a>
+  <header class="bar">
+    <div class="shell header">
+      <a class="brand" href="/"><span aria-hidden="true">∑</span> EquationResearch</a>
+      <nav aria-label="Main navigation"><a href="/#timeline">Timeline</a><a href="/#lab">Equation lab</a><a href="/papers/" aria-current="page">Paper arguments</a></nav>
+    </div>
+  </header>
+  <main class="shell deck-page">
+    <header class="deck-intro">
+      <p class="eyebrow"><span></span> AI ALGORITHMS II · RESEARCH READINGS</p>
+      <h1>Inside the <em>papers.</em></h1>
+      <p class="lede">Study the argument, method, evidence, and limits of each of the 18 readings across 14 course weeks.</p>
+    </header>
+    <section class="deck" id="paper-deck" aria-label="Paper slideshow">
+      <div class="deck-controls" hidden>
+        <label for="paper-picker">Choose a reading</label>
+        <select id="paper-picker">
+            <option value="paper-backprop">Week 1 · Learning representations by back-propagating errors</option>
+            <option value="paper-autodiff">Week 2 · Automatic Differentiation in Machine Learning: a Survey</option>
+            <option value="paper-glorot">Week 3 · Understanding the difficulty of training deep feedforward neural networks</option>
+            <option value="paper-adam">Week 4 · Adam: A Method for Stochastic Optimization</option>
+            <option value="paper-adamw">Week 4 · Decoupled Weight Decay Regularization</option>
+            <option value="paper-lenet">Week 5 · Gradient-Based Learning Applied to Document Recognition</option>
+            <option value="paper-resnet">Week 6 · Deep Residual Learning for Image Recognition</option>
+            <option value="paper-seq2seq">Week 7 · Sequence to Sequence Learning with Neural Networks</option>
+            <option value="paper-transformer">Week 8 · Attention Is All You Need</option>
+            <option value="paper-simclr">Week 9 · A Simple Framework for Contrastive Learning of Visual Representations</option>
+            <option value="paper-vae">Week 10 · Auto-Encoding Variational Bayes</option>
+            <option value="paper-gan">Week 11 · Generative Adversarial Nets</option>
+            <option value="paper-diffusion-tutorial">Week 12 · Denoising Diffusion Probabilistic Models in Six Simple Steps</option>
+            <option value="paper-ddpm">Week 12 · Denoising Diffusion Probabilistic Models</option>
+            <option value="paper-calibration">Week 13 · On Calibration of Modern Neural Networks</option>
+            <option value="paper-dataset-shift">Week 13 · Can You Trust Your Model’s Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift</option>
+            <option value="paper-model-cards">Week 13 · Model Cards for Model Reporting</option>
+            <option value="paper-atari">Week 14 · Playing Atari with Deep Reinforcement Learning</option>
+        </select>
+      </div>
+      <div class="deck-stages" role="group" aria-label="Choose a slide" hidden>
+        <button type="button" data-slide="0">Argument</button>
+        <button type="button" data-slide="1">Method</button>
+        <button type="button" data-slide="2">Evidence</button>
+        <button type="button" data-slide="3">Limits</button>
+      </div>
+      <div class="deck-content">
+          <article class="paper" id="paper-backprop" aria-labelledby="paper-backprop-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 1 · Rumelhart, Hinton &amp; Williams (1986)</p>
+              <h2 id="paper-backprop-title">Learning representations by back-propagating errors</h2>
+              <a href="https://doi.org/10.1038/323533a0">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">A multilayer network can learn useful internal features if output errors are propagated backward to adjust weights in hidden layers.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Start with a prediction error. For each hidden unit, multiply the error signal arriving from downstream by the derivative of its activation. That local signal and the unit’s input determine each incoming weight update.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The authors derive the update and use small examples to show that hidden units learn features of the task, such as regularities in family relationships.</p>
+              <p>In the family-tree example the task is to infer a person from another person and a relationship. The hidden representations capture regularities across examples, illustrating how the training objective can shape reusable features.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>This is evidence that hidden features can emerge in small supervised networks. It leaves open how to optimize much deeper networks and whether learned features generalize beyond the training distribution.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Trace one hidden unit’s contribution to the loss. Which downstream weights influence its gradient?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-autodiff" aria-labelledby="paper-autodiff-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 2 · Baydin et al. (2018) · Survey</p>
+              <h2 id="paper-autodiff-title">Automatic Differentiation in Machine Learning: a Survey</h2>
+              <a href="https://jmlr.org/papers/v18/17-468.html">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Automatic differentiation generalizes backpropagation by applying the chain rule to the elementary operations of a program. Reverse mode is especially efficient when many inputs affect a single loss.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>A forward pass evaluates the program and records intermediates. A reverse pass propagates sensitivities from the output back through the executed operations. When paths merge, their gradient contributions add.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>Worked examples trace forward and reverse passes over a computation, showing how the reverse pass uses intermediate values from the forward pass.</p>
+              <p>Section 3.2 follows one computation twice, first evaluating values and then accumulating derivatives. With one scalar loss, a reverse sweep supplies derivatives with respect to many inputs.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>Reverse mode may need to retain many intermediate values. Recomputation can trade extra computation for lower memory, and the choice of mode depends on the shapes of inputs and outputs.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>In the worked example, identify an intermediate used by more than one operation. Where do those derivative contributions meet?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-glorot" aria-labelledby="paper-glorot-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 3 · Glorot &amp; Bengio (2010)</p>
+              <h2 id="paper-glorot-title">Understanding the difficulty of training deep feedforward neural networks</h2>
+              <a href="https://proceedings.mlr.press/v9/glorot10a.html">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Deep networks can train slowly when sigmoid units saturate or when signal magnitudes change substantially from layer to layer. Initialization should account for both the number of inputs and outputs of a layer.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>A logistic sigmoid’s positive mean can push later layers into saturation. Small derivatives then weaken the backward signal. The proposed initialization scales the weight variance using both fan-in and fan-out to balance forward and backward propagation.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The authors track activations and gradients across layers and show faster training in their experiments with a variance-preserving initialization.</p>
+              <p>The authors examine layerwise activations and gradients rather than relying solely on final accuracy. This helps explain why some layers leave saturation slowly and why the initialization can speed convergence.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The variance argument uses assumptions about the weights, activations, and local behavior near initialization. Architectures with other activation functions may call for other scaling rules.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Why would using only fan-in be insufficient when the objective is to preserve signals in both directions?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-adam" aria-labelledby="paper-adam-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 4 · Kingma &amp; Ba (2015)</p>
+              <h2 id="paper-adam-title">Adam: A Method for Stochastic Optimization</h2>
+              <a href="https://arxiv.org/abs/1412.6980">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Stochastic optimization can benefit from adapting each parameter’s step using moving averages of its gradients and squared gradients. Bias correction compensates for starting both averages at zero.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>The first moving average smooths the gradient direction. The second estimates the uncentered second moment and sets the update scale for each parameter. Divide each average by its startup correction before taking the ratio, with epsilon in the denominator.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>Algorithm 1 specifies the update. Experiments on logistic regression and neural networks compare its learning curves with other stochastic optimizers.</p>
+              <p>Compare the startup behavior in Algorithm 1 with later steps. In the first few updates, initialization at zero materially affects both estimates. The paper’s experiments examine how the design works on several stochastic objectives.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>Performance depends on update settings and the objective. The experiments support Adam as a practical optimizer in the settings tested, while optimizer choice for a new workload still requires evaluation.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Work through the first update for a single positive gradient. What happens to the gradient magnitude after moment normalization?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-adamw" aria-labelledby="paper-adamw-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 4 · Loshchilov &amp; Hutter (2019)</p>
+              <h2 id="paper-adamw-title">Decoupled Weight Decay Regularization</h2>
+              <a href="https://arxiv.org/abs/1711.05101">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Adam rescales an L2 penalty when that penalty is added to the gradient. AdamW restores direct weight decay by applying parameter shrinkage separately from the adaptive gradient update.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>With an L2 penalty, its gradient enters Adam’s moment estimates and is rescaled along with the task gradient. AdamW instead shrinks each weight directly during the update, outside the moment calculation.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The paper derives the difference between the updates and reports better generalization for AdamW than for Adam with L2 regularization on its image classification experiments.</p>
+              <p>For ordinary SGD, the corresponding penalty and decay can yield the same update after rescaling. This algebraic comparison isolates where equivalence breaks in Adam. The empirical comparisons then test whether the difference matters for generalization.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The paper’s image results depend on the models, tuning budgets, and tasks studied. The derivation explains the update difference across settings, while the size of any generalization gain remains empirical.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Follow one parameter in Algorithm 2. Where does decay enter, and which quantities would it change if it entered the loss instead?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-lenet" aria-labelledby="paper-lenet-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 5 · LeCun et al. (1998)</p>
+              <h2 id="paper-lenet-title">Gradient-Based Learning Applied to Document Recognition</h2>
+              <a href="https://doi.org/10.1109/5.726791">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Convolutional networks can learn visual features directly from document images, and gradient-based training can optimize the recognition pipeline for its overall task.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>A convolution reuses each filter across positions to detect local patterns. Subsampling reduces spatial resolution, and deeper layers combine features into evidence for digit classes. The wider system can train modules against a document-level objective.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>LeNet-5 exploits local connectivity and shared weights. The paper compares digit classifiers and demonstrates a trainable system for reading checks.</p>
+              <p>Figure 2 shows how LeNet-5 changes the number and spatial size of feature maps. The digit experiments compare recognition systems, and the check-reading example shows how these components behave in a larger application.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The successful pipeline depends on document structure, training examples, and domain-specific decisions about the recognition system. Digit recognition is the paper’s main controlled test bed.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Trace the first convolution and subsampling stages in Figure 2. Which dimensions change, and which weights are reused?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-resnet" aria-labelledby="paper-resnet-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 6 · He et al. (2016)</p>
+              <h2 id="paper-resnet-title">Deep Residual Learning for Image Recognition</h2>
+              <a href="https://arxiv.org/abs/1512.03385">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">A deep network can be easier to optimize when blocks learn changes to their inputs and identity shortcuts carry those inputs forward.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>A plain block approximates a target mapping directly. A residual block learns a correction F(x) and adds the shortcut input x. A near-zero correction then lets a block start close to an identity mapping.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>Deeper plain networks had higher training error in the authors’ comparisons. Residual versions trained more successfully, and a 152-layer model achieved strong ImageNet results.</p>
+              <p>The deeper plain model in Figure 1 has higher training error, a clue that optimization itself is difficult. Comparing plain and residual networks at different depths tests whether the shortcut helps address that difficulty.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The comparisons establish the optimization benefit in the architectures tested. Shortcut dimensions sometimes need matching, and greater depth still costs compute and memory.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Compare training and test error in Figure 1. Which comparison helps distinguish degradation from overfitting?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-seq2seq" aria-labelledby="paper-seq2seq-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 7 · Sutskever, Vinyals &amp; Le (2014)</p>
+              <h2 id="paper-seq2seq-title">Sequence to Sequence Learning with Neural Networks</h2>
+              <a href="https://arxiv.org/abs/1409.3215">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">One LSTM can encode a variable-length input into a fixed-dimensional state, and a second can use that state to generate a variable-length output.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>The encoder LSTM compresses the source sentence into one state. The decoder conditions on that state and previous target tokens, predicting the next token until an end marker is produced.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>English-to-French translation experiments show the architecture works at scale. Reversing the source word order improved results by shortening some dependencies the model had to learn.</p>
+              <p>On WMT English-to-French translation, reversing the source order improved results. It moved many early source words closer to their corresponding early target words in the computation.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>One fixed-size state is an information bottleneck. The paper’s translation results establish the approach’s feasibility, and later attention models give the decoder more direct access to individual source positions.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>In Figure 1, locate where the source representation is handed to the decoder. How does the model decide when the sentence is finished?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-transformer" aria-labelledby="paper-transformer-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 8 · Vaswani et al. (2017)</p>
+              <h2 id="paper-transformer-title">Attention Is All You Need</h2>
+              <a href="https://arxiv.org/abs/1706.03762">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">An encoder–decoder can use attention to connect sequence positions, positional encodings to represent order, and feed-forward layers to process each position.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Queries score keys and the normalized scores weight values. Encoder attention relates source tokens, masked decoder attention restricts access to earlier target tokens, and cross-attention lets the decoder consult source representations.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The Transformer achieved strong results on two machine translation benchmarks while allowing parallel processing of training positions.</p>
+              <p>The translation comparisons test both quality and training cost. The architecture removes recurrence from the training sequence and uses positional encoding to recover information about word order.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>Standard full attention compares all position pairs and its cost grows quadratically with sequence length. Autoregressive generation still emits target tokens one at a time.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Follow a decoder token through Figure 1. Which attention layer can see the whole source, and which must respect target order?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-simclr" aria-labelledby="paper-simclr-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 9 · Chen et al. (2020)</p>
+              <h2 id="paper-simclr-title">A Simple Framework for Contrastive Learning of Visual Representations</h2>
+              <a href="https://proceedings.mlr.press/v119/chen20j.html">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">A network can learn useful visual features from unlabeled images by bringing representations of two augmented views of the same image closer together while distinguishing views from other images.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Create two random views of each image, encode both, and pass them through a projection head. Train on those projections to favor matching views, then use the encoder representation for downstream evaluation.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>SimCLR ablations show the importance of augmentation, a nonlinear projection head, and larger batches or longer training. A linear classifier on frozen features measures how much the representations capture.</p>
+              <p>The paper changes one design choice at a time. Augmentation combinations influence what the model learns to ignore, and the projection head improves the representation measured by a linear probe.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>Useful invariances depend on augmentations that preserve task-relevant content. Large batches and extended training are part of the reported setup, which affects replication costs.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>In Figure 2, distinguish the vector used in the contrastive loss from the vector used by the downstream linear classifier.</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-vae" aria-labelledby="paper-vae-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 10 · Kingma &amp; Welling (2014)</p>
+              <h2 id="paper-vae-title">Auto-Encoding Variational Bayes</h2>
+              <a href="https://arxiv.org/abs/1312.6114">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">A deep latent-variable model and its approximate inference network can be trained jointly by optimizing a variational lower bound. Reparameterizing latent samples lets gradients reach the inference network.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>The encoder predicts parameters of an approximate latent posterior. Express a latent draw as a deterministic function of those parameters and independent noise, then optimize the reconstruction term and the KL penalty together.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The paper derives a stochastic gradient estimator and demonstrates joint learning and inference on image datasets.</p>
+              <p>The derivation makes a sample-based gradient practical for continuously distributed latent variables. The experiments check the framework on learned image models and show how varying latent coordinates changes outputs.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The lower bound can be loose when the approximate posterior is too simple. The reparameterization in the main example relies on a differentiable way to express the latent draw.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Identify the reconstruction term and KL term in the objective. How could optimizing either term alone produce an unhelpful model?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-gan" aria-labelledby="paper-gan-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 11 · Goodfellow et al. (2014)</p>
+              <h2 id="paper-gan-title">Generative Adversarial Nets</h2>
+              <a href="https://arxiv.org/abs/1406.2661">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">A generator can learn a data distribution from feedback supplied by a discriminator trained to distinguish generated samples from real ones.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Sample noise, map it through the generator, and train the discriminator on real and generated examples. The generator uses the discriminator’s gradients to make its own outputs harder to distinguish.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>Under idealized assumptions, the authors show that the minimax objective is optimized when the generator matches the data distribution. Image experiments illustrate what the training procedure can produce in practice.</p>
+              <p>For a fixed generator, the optimal discriminator can be expressed in terms of the real and generated densities. Substituting it into the objective explains why distribution matching minimizes the idealized game.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The equilibrium argument assumes an optimal discriminator and sufficient model capacity. Alternating gradient updates in finite networks can be unstable and may produce limited sample diversity.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>In Algorithm 1, trace where real examples enter training and where noise enters. Which network receives which signal?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-diffusion-tutorial" aria-labelledby="paper-diffusion-tutorial-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 12 · Turner et al. (2024) · Tutorial</p>
+              <h2 id="paper-diffusion-tutorial-title">Denoising Diffusion Probabilistic Models in Six Simple Steps</h2>
+              <a href="https://arxiv.org/abs/2402.04384">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>Central idea</h3>
+              <p class="claim">A diffusion model learns to reverse a known process that gradually adds noise to data. Predicting the added noise gives the model a practical training objective.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Define a forward process that gradually mixes in Gaussian noise. Train one time-conditioned predictor using clean examples, sampled noise levels, and the noise that was added. Use the predictor repeatedly during generation.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>The derivation</h3>
+              <p>The tutorial connects the forward noising process, the training loss, and the reverse sampler that turns Gaussian noise into a generated sample.</p>
+              <p>The six-step derivation connects three views of the same model: a known corruption process, a noise-prediction regression problem, and a probabilistic sampler run backward.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The tutorial’s goal is to derive a basic DDPM and make implementation understandable. Choices such as noise schedule and sampling procedure still affect quality and compute.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Explain how a training pair can be constructed at an arbitrary noise level, then contrast that with the sequence of operations during sampling.</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-ddpm" aria-labelledby="paper-ddpm-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 12 · Ho, Jain &amp; Abbeel (2020)</p>
+              <h2 id="paper-ddpm-title">Denoising Diffusion Probabilistic Models</h2>
+              <a href="https://arxiv.org/abs/2006.11239">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">A diffusion model trained to predict noise at different corruption levels can generate high-quality images by iteratively reversing the corruption process.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Instead of reconstructing a clean image in one pass, estimate the noise present at each timestep. Use this estimate to parameterize a reverse transition and iterate those transitions from Gaussian noise.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The authors connect a weighted variational objective to denoising score matching, compare training objectives, and report sample quality on image benchmarks.</p>
+              <p>The derivation relates diffusion training to denoising score matching. Algorithms 1 and 2 distinguish random-timestep training from reverse-time sampling, and image benchmarks test the resulting generator.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The model’s original sampler uses many sequential evaluations. Good sample quality on the tested image benchmarks leaves a separate question about the efficiency of generating each example.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Compare Algorithms 1 and 2. Why can training choose a random timestep while the original sampler proceeds in reverse order?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-calibration" aria-labelledby="paper-calibration-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 13 · Guo et al. (2017)</p>
+              <h2 id="paper-calibration-title">On Calibration of Modern Neural Networks</h2>
+              <a href="https://proceedings.mlr.press/v70/guo17a.html">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Accurate classifiers can still assign confidence scores that overstate how often they are correct. Temperature scaling can improve calibration by rescaling logits while preserving the predicted class.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Group predictions by confidence and compare average confidence with accuracy in each group. Fit one temperature on held-out data to soften or sharpen logits before converting them to probabilities.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>Reliability diagrams and calibration-error measurements compare predicted confidence with observed accuracy. A temperature fitted on held-out data worked well across many of the tested datasets.</p>
+              <p>Reliability diagrams reveal confidence gaps and expected calibration error aggregates them. The authors compare calibration methods across image and document classification and test architectural factors associated with overconfidence.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>A single temperature preserves class rankings and therefore top-label decisions. It can improve aggregate validation calibration while leaving subgroup errors or problems under dataset shift.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>If predictions with confidence 0.9 are correct 70% of the time, which way should the probabilities move, and would the predicted class change?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-dataset-shift" aria-labelledby="paper-dataset-shift-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 13 · Ovadia et al. (2019)</p>
+              <h2 id="paper-dataset-shift-title">Can You Trust Your Model’s Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift</h2>
+              <a href="https://arxiv.org/abs/1906.02530">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Uncertainty estimates need to be evaluated under dataset shift because calibration measured on ordinary test data can degrade as inputs change.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Train uncertainty methods on a reference distribution, then evaluate them on inputs that depart from it. Compare changes in both predictive accuracy and probability quality as shift severity increases.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The authors benchmark methods across increasing shift severity. Deep ensembles generally held up well in their comparisons, while post-hoc temperature scaling offered limited help under strong shift.</p>
+              <p>The authors use multiple benchmarks and shift conditions. Deep ensembles generally give stronger uncertainty estimates in their tests, while calibration fitted on in-distribution validation data can break under shift.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>The benchmark shifts sample specific ways a deployment can differ from training. An ensemble’s favorable average performance does not establish reliability on every shift, and ensembling has extra computation costs.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>When accuracy degrades under shift, what should happen to confidence if the uncertainty estimates remain informative?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-model-cards" aria-labelledby="paper-model-cards-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 13 · Mitchell et al. (2019)</p>
+              <h2 id="paper-model-cards-title">Model Cards for Model Reporting</h2>
+              <a href="https://arxiv.org/abs/1810.03993">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">Models should ship with standardized documentation about intended uses, evaluation conditions, performance across relevant groups, and limitations so users can judge whether the model fits their context.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Document intended and excluded uses, evaluation data, test conditions, metrics, ethical considerations, and caveats. Include disaggregated results so readers can inspect variation across relevant populations or conditions.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The authors propose a reporting template and illustrate it with model cards for two classifiers, showing how disaggregated results can make performance differences visible.</p>
+              <p>The authors illustrate the template with example cards for two classifiers. The cases show how reported metrics and context can reveal patterns that aggregate model scores obscure.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>A card’s value depends on the quality and coverage of its evaluations and on keeping the document current. The paper proposes a reporting practice and illustrates its use through case studies.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Choose a possible deployment context. What additional evaluation would you need before deciding whether the model is appropriate?</p></div>
+            </section>
+          </article>
+          <article class="paper" id="paper-atari" aria-labelledby="paper-atari-title">
+            <header class="paper-heading">
+              <p class="paper-meta">Week 14 · Mnih et al. (2013)</p>
+              <h2 id="paper-atari-title">Playing Atari with Deep Reinforcement Learning</h2>
+              <a href="https://arxiv.org/abs/1312.5602">Read the original</a>
+            </header>
+            <section class="paper-slide" data-label="Argument">
+              <h3>The argument</h3>
+              <p class="claim">A convolutional network trained with Q-learning can learn game-playing policies directly from screen pixels and rewards with a shared architecture and learning algorithm.</p>
+            </section>
+            <section class="paper-slide" data-label="Method">
+              <h3>How it works</h3>
+              <p>Use recent game frames as input to a CNN that outputs one Q-value per action. Store transitions and sample them for training. A Q-learning target combines the reward with the best estimated future action value for nonterminal states.</p>
+            </section>
+            <section class="paper-slide" data-label="Evidence">
+              <h3>What supports the claim</h3>
+              <p>The authors test the approach across seven Atari games. Experience replay samples stored transitions for training, reducing the effect of correlations between consecutive observations.</p>
+              <p>One architecture and learning algorithm were evaluated on seven games, learning from pixels and rewards. Replay reuses experience and weakens the correlation among examples in a training batch.</p>
+            </section>
+            <section class="paper-slide" data-label="Limits">
+              <h3>Scope and limitations</h3>
+              <p>This is the 2013 Atari study. Its seven-game results have a narrower scope than the later 2015 Nature paper and cannot establish robust control outside those games.</p>
+              <div class="reading-prompt"><strong>Question to read with</strong><p>Trace one transition from the replay buffer through Algorithm 1. What part of the update changes when the transition ends the episode?</p></div>
+            </section>
+          </article>
+      </div>
+      <div class="deck-footer" hidden>
+        <button class="button" id="previous-slide" type="button">Previous</button>
+        <p id="slide-status" role="status"></p>
+        <button class="button primary" id="next-slide" type="button">Next</button>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="/"><span aria-hidden="true">∑</span> EquationResearch</a><a href="/#reading">Reading room</a></footer>
+</body>
+</html>
