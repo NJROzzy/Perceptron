@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A guide to deep reinforcement learning, with an interactive DQN update and a walkthrough of value functions, exploration, and evaluation.">
+  <meta name="theme-color" content="#100f0e">
+  <title>Deep Reinforcement Learning — EquationResearch</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/deep-rl/rl.css">
+  <script type="module" src="/deep-rl/rl.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="shell header">
+    <a class="brand" href="/"><span aria-hidden="true">∑</span> EquationResearch</a>
+    <nav aria-label="Main navigation"><a href="/#timeline">Timeline</a><a href="/papers/">Paper arguments</a><a href="/deep-rl/" aria-current="page">Deep RL</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="shell rl-hero">
+      <div>
+        <p class="eyebrow"><span></span> AI ALGORITHMS II · WEEK 14</p>
+        <h1>Deep reinforcement <em>learning.</em></h1>
+        <p class="lede">How does an agent learn which action mattered when the reward arrives several decisions later?</p>
+        <div class="actions"><a class="button primary" href="#dqn-lab">Try a DQN update</a><a class="button" href="#learning-loop">Start with the learning loop</a></div>
+      </div>
+      <figure class="loop-panel">
+        <ol>
+          <li><code>sₜ</code><span>Observe the state</span></li>
+          <li><code>aₜ</code><span>Choose an action</span></li>
+          <li><code>rₜ₊₁, sₜ₊₁</code><span>Receive a reward and next state</span></li>
+        </ol>
+        <figcaption>The action changes which experience the agent can learn from next.</figcaption>
+      </figure>
+    </section>
+
+    <section class="band" id="learning-loop"><div class="shell section rl-content">
+      <h2>From reward to value</h2>
+      <p>A Markov decision process specifies states, actions, transition dynamics, rewards, and a discount factor. The <strong>Markov assumption</strong> says the current state and action contain the information needed to predict the distribution of the next state and reward. A policy π(a ∣ s) specifies how the agent chooses an action.</p>
+      <div class="rl-cards">
+        <article><h3>Return</h3><div class="rl-equation">Gₜ = rₜ₊₁ + γrₜ₊₂ + γ²rₜ₊₃ + …</div><p>Return adds up future rewards. If the immediate reward is 1 and the next reward is 8, the two-step return at γ = 0.9 is 8.2. Delayed rewards create a credit assignment problem because multiple earlier actions may have contributed.</p></article>
+        <article><h3>State and action values</h3><div class="rl-equation">Vπ(s) = Eπ[Gₜ ∣ Sₜ = s]<br>Qπ(s,a) = Eπ[Gₜ ∣ Sₜ = s, Aₜ = a]</div><p>State value averages over the policy’s next action. Action value conditions on a particular first action and follows the policy afterward.</p></article>
+      </div>
+      <h3>The Bellman relationship</h3>
+      <div class="rl-equation">Q*(s,a) = E[r + γ maxₐ′ Q*(s′,a′) ∣ s,a]</div>
+      <p>The optimal action value is the expected immediate reward plus the discounted value of the best next action. When a transition ends the episode, its continuation value is zero. Q-learning uses one observed transition to build an estimate of this target.</p>
+    </div></section>
+
+    <section class="shell section rl-content" id="dqn">
+      <h2>How Deep Q-learning works</h2>
+      <p>A Q-table stores one estimate for every state–action pair. A Deep Q-Network (DQN) uses shared neural network parameters to estimate the values of discrete actions from observations such as game frames. The online network outputs one Q-value per action.</p>
+      <div class="rl-equation">δ = y − Q(s,a; θ)<br>y = r + γ(1 − d) maxₐ′ Q(s′,a′; θ⁻)</div>
+      <p>θ represents the online network, θ⁻ the slower target network, and d is 1 for a true terminal transition. Bootstrapping means using the next state’s estimated value to update the current estimate. Exploration changes the data collected, replay changes how those data are sampled, and the target network changes how the learning target is computed.</p>
+      <div class="cards">
+        <article><h3>Explore</h3><p>With ε-greedy behavior, sample a random action with probability ε. Otherwise take a greedy action. Q-learning is off-policy because its target uses a greedy next action even when the experience was collected by an exploratory policy.</p></article>
+        <article><h3>Replay</h3><p>Store transitions and sample minibatches across time. Replay reuses interactions and reduces short-range correlation among training examples. The buffer can contain successes, failures, and ordinary transitions.</p></article>
+        <article><h3>Stabilize the target</h3><p>Compute targets with a separate set of parameters and update those parameters more slowly than the online network. This reduces how quickly the target moves as the prediction network learns.</p></article>
+      </div>
+      <details class="rl-code"><summary>See a PyTorch training step</summary>
+        <pre><code>q_taken = online(states).gather(1, actions[:, None]).squeeze(1)
+with torch.no_grad():
+    next_q = target(next_states).max(dim=1).values
+    y = rewards + gamma * next_q * (~terminated)
+
+loss = torch.nn.functional.smooth_l1_loss(q_taken, y)
+optimizer.zero_grad()
+loss.backward()
+optimizer.step()</code></pre>
+        <p>The batch comes from replay. <code>actions</code> contains integer action indices and <code>terminated</code> is a boolean mask for true episode endings. A time-limit truncation typically keeps the bootstrap term when the underlying task continues. The target network is synchronized separately.</p>
+      </details>
+    </section>
+
+    <section class="band" id="dqn-lab"><div class="shell section rl-content">
+      <h2>Walk through one update</h2>
+      <p>In this example, an agent collects a reward of 1. Its current action estimate is 2.00, and its target network’s best next-action estimate is 4.00. Change the discount or end the episode to see how the target responds.</p>
+      <div class="rl-lab">
+        <form id="transition">
+          <label for="discount">Discount γ <output id="discount-value" for="discount">0.90</output></label>
+          <input id="discount" type="range" min="0" max="1" step="0.01" value="0.9" disabled>
+          <label class="terminal"><input id="terminal" type="checkbox" disabled> This transition ends the episode</label>
+        </form>
+        <dl class="rl-results">
+          <div><dt>Current Q estimate</dt><dd>2.00</dd></div>
+          <div><dt>DQN target</dt><dd id="target-value">4.60</dd></div>
+          <div><dt>TD error</dt><dd id="td-error">+2.60</dd></div>
+          <div><dt>Squared error</dt><dd id="squared-error">6.76</dd></div>
+        </dl>
+      </div>
+      <p id="transition-explanation" class="lab-explanation" role="status">Target = 1.00 + 0.90 × 4.00 = 4.60. The target pulls the predicted Q-value up.</p>
+      <p class="muted">The squared error illustrates the gap for this transition. The training snippet uses smooth L1 loss to reduce the influence of large errors.</p>
+    </div></section>
+
+    <section class="shell section rl-content" id="approaches">
+      <h2>Values, policies, and critics</h2>
+      <div class="cards">
+        <article><h3>Value-based</h3><p>DQN learns Q-values and chooses actions using those estimates. Computing the maximum over actions is straightforward for a small discrete action set.</p></article>
+        <article><h3>Policy gradient</h3><p>Learn πθ(a ∣ s) directly. A gradient update increases the probability of sampled actions with favorable returns or advantages. The policy can parameterize a continuous action distribution.</p></article>
+        <article><h3>Actor–critic</h3><p>The actor chooses actions, and the critic estimates value to guide its updates. For example, a state-value critic can supply an advantage estimate based on the difference between a one-step return and its baseline prediction.</p></article>
+      </div>
+      <p class="rl-after-cards">On-policy methods use experience from the policy being improved, or account for limited changes from the policy that collected it. Off-policy methods can learn from another behavior policy. The choice affects how experience can be reused.</p>
+    </section>
+
+    <section class="band" id="evaluation"><div class="shell section rl-content">
+      <h2>How to tell if the agent learned</h2>
+      <p>Measure behavior over complete episodes under a stated evaluation policy. A low training loss only says the network is fitting its current targets.</p>
+      <ul class="rl-checks">
+        <li><strong>Performance.</strong> Compare average episodic return, variability, and completion rate against a baseline.</li>
+        <li><strong>Sample efficiency.</strong> Plot performance against environment interactions and repeat training across independent seeds.</li>
+        <li><strong>Reward design.</strong> Inspect trajectories to see whether the agent achieves the intended outcome. For example, a robot rewarded for moving fast may avoid stopping at its destination.</li>
+        <li><strong>Robustness.</strong> Evaluate under changed starts or environment conditions and inspect representative failures.</li>
+      </ul>
+      <h3>Continue with the original papers</h3>
+      <ul class="rl-checks rl-sources">
+        <li><a href="https://doi.org/10.1007/BF00992698">Q-learning · Watkins and Dayan, 1992</a></li>
+        <li><a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning · Mnih et al., 2013</a> · <a href="/papers/#paper-atari/equation">Atari equation slide</a></li>
+        <li><a href="https://www.nature.com/articles/nature14236">Human-level control through deep reinforcement learning · Mnih et al., 2015</a></li>
+        <li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms · Schulman et al., 2017</a></li>
+      </ul>
+    </div></section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="/"><span aria-hidden="true">∑</span> EquationResearch</a><a href="/papers/">Paper arguments</a></footer>
+</body>
+</html>

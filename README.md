@@ -7,6 +7,7 @@ EquationResearch traces the evolution of machine learning (ML), deep learning (D
 - Search the timeline, filter by field, and follow links to primary sources.
 - Explore gradient descent, softmax temperature, and discounted rewards in the interactive equation lab.
 - Explore [18 five-slide research paper breakdowns](https://equationresearch.vercel.app/papers/) covering arguments, methods, equations, evidence, and limitations.
+- Work through [Deep Reinforcement Learning](https://equationresearch.vercel.app/deep-rl/) and try an interactive DQN update.
 - Find textbooks for each field in the reading room.
 
 ## Run locally

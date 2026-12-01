@@ -1,0 +1,44 @@
+.rl-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 70px);
+  align-items: center;
+  padding-block: clamp(40px, 7vw, 92px);
+}
+.rl-hero h1 { font-size: clamp(47px, 7vw, 100px); }
+.loop-panel, .rl-cards article, .rl-lab, .rl-code {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.loop-panel ol { list-style: none; padding: 0 20px; margin: 0; }
+.loop-panel li { display: grid; grid-template-columns: minmax(7ch, auto) 1fr; align-items: center; gap: 14px; padding: 16px 0; }
+.loop-panel li + li { border-top: 1px solid var(--line); }
+.loop-panel code { color: var(--accent); font: 18px var(--mono); }
+.rl-content > p { max-width: 76ch; }
+.rl-content > h3 { margin-top: 26px; }
+.rl-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 24px; }
+.rl-cards article { padding: 18px; }
+.rl-equation { padding: 12px 14px; margin-block: 13px; border-left: 2px solid var(--accent); background: #241a14; font: 15px/1.65 var(--mono); overflow-wrap: anywhere; }
+.rl-code { margin-top: 22px; padding: 14px 16px; }
+.rl-code summary { width: fit-content; cursor: pointer; color: var(--accent); }
+.rl-code pre { overflow-x: auto; padding: 14px; background: var(--panel); }
+.rl-code p { color: var(--muted); }
+.rl-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; padding: 20px; margin-top: 20px; }
+#transition { display: grid; align-content: start; gap: 12px; }
+#transition output { color: var(--accent); padding-inline-start: 8px; font-family: var(--mono); }
+#transition input { accent-color: var(--accent); }
+.terminal { display: flex; align-items: center; gap: 8px; }
+.terminal input { width: 18px; height: 18px; margin: 0; }
+.rl-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.rl-results div { border: 1px solid var(--line); padding: 10px; }
+.rl-results dt { color: var(--muted); font-size: 14px; }
+.rl-results dd { margin: 3px 0 0; color: var(--accent); font: 23px var(--mono); }
+.lab-explanation, .rl-after-cards { margin-top: 16px; }
+.lab-explanation + p { margin-top: 8px; }
+.rl-checks { padding-left: 22px; max-width: 76ch; }
+.rl-checks li + li { margin-top: 8px; }
+.rl-sources a { color: var(--accent); }
+@media (max-width: 760px) {
+  .rl-hero, .rl-cards, .rl-lab { grid-template-columns: 1fr; }
+}
