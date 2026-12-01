@@ -22,7 +22,7 @@
     <header class="deck-intro">
       <p class="eyebrow"><span></span> AI ALGORITHMS II · RESEARCH READINGS</p>
       <h1>Inside the <em>papers.</em></h1>
-      <p class="lede">Study the argument, method, evidence, and limits of each of the 18 readings across 14 course weeks.</p>
+      <p class="lede">Study the argument, method, equation, evidence, and limits of each of the 18 readings across 14 course weeks.</p>
     </header>
     <section class="deck" id="paper-deck" aria-label="Paper slideshow">
       <div class="deck-controls" hidden>
@@ -51,8 +51,9 @@
       <div class="deck-stages" role="group" aria-label="Choose a slide" hidden>
         <button type="button" data-slide="0">Argument</button>
         <button type="button" data-slide="1">Method</button>
-        <button type="button" data-slide="2">Evidence</button>
-        <button type="button" data-slide="3">Limits</button>
+        <button type="button" data-slide="2">Equation</button>
+        <button type="button" data-slide="3">Evidence</button>
+        <button type="button" data-slide="4">Limits</button>
       </div>
       <div class="deck-content">
           <article class="paper" id="paper-backprop" aria-labelledby="paper-backprop-title">
@@ -68,6 +69,16 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>Start with a prediction error. For each hidden unit, multiply the error signal arriving from downstream by the derivative of its activation. That local signal and the unit’s input determine each incoming weight update.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Backpropagation through a hidden unit</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>δⱼ = f′(zⱼ) ∑ₖ wₖⱼ δₖ</code>
+                <code>∂L/∂wⱼᵢ = δⱼ aᵢ</code>
+              </div>
+              <p>Here δⱼ is the derivative of loss L with respect to the pre-activation zⱼ. The outgoing weight wₖⱼ connects unit j to downstream unit k, and aᵢ is the activation feeding the incoming weight wⱼᵢ.</p>
+              <p>Multiply the downstream error by the local activation slope. Even a strong downstream signal can yield a small update if that slope is close to zero.</p>
+              <p class="equation-reference">See the derivation of the backward pass.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
@@ -94,6 +105,15 @@
               <h3>How it works</h3>
               <p>A forward pass evaluates the program and records intermediates. A reverse pass propagates sensitivities from the output back through the executed operations. When paths merge, their gradient contributions add.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Accumulating derivatives in reverse mode</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>v̄ᵢ = ∑ⱼ v̄ⱼ (∂vⱼ/∂vᵢ)</code>
+              </div>
+              <p>The bar denotes sensitivity to an intermediate value: v̄ᵢ = ∂y/∂vᵢ for scalar output y. Sum over the immediate operations vⱼ that consume vᵢ.</p>
+              <p>If a value feeds two operations, both paths contribute. The reverse pass can therefore reuse the derivative already computed for each downstream operation.</p>
+              <p class="equation-reference">See §3.2.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>Worked examples trace forward and reverse passes over a computation, showing how the reverse pass uses intermediate values from the forward pass.</p>
@@ -118,6 +138,15 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>A logistic sigmoid’s positive mean can push later layers into saturation. Small derivatives then weaken the backward signal. The proposed initialization scales the weight variance using both fan-in and fan-out to balance forward and backward propagation.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>The variance of Xavier initialization</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>Var(Wᵢⱼ) = 2 / (fan-in + fan-out)</code>
+              </div>
+              <p>Fan-in counts the inputs to the layer and fan-out counts its outputs. Wᵢⱼ is a weight sampled at initialization.</p>
+              <p>For a layer with 128 inputs and 128 outputs, the proposed variance is 1/128. The denominator accounts for activation propagation in one direction and gradient propagation in the other.</p>
+              <p class="equation-reference">See the normalized initialization derivation.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
@@ -144,6 +173,17 @@
               <h3>How it works</h3>
               <p>The first moving average smooths the gradient direction. The second estimates the uncentered second moment and sets the update scale for each parameter. Divide each average by its startup correction before taking the ratio, with epsilon in the denominator.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Adam’s bias-corrected update</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>mₜ = β₁mₜ₋₁ + (1 − β₁)gₜ</code>
+                <code>vₜ = β₂vₜ₋₁ + (1 − β₂)gₜ²</code>
+                <code>θₜ = θₜ₋₁ − η m̂ₜ / (√v̂ₜ + ε)</code>
+              </div>
+              <p>The first moment mₜ averages gradients gₜ. The second moment vₜ averages their elementwise squares. The biases from zero initialization are corrected by dividing by 1 − β₁ᵗ and 1 − β₂ᵗ respectively.</p>
+              <p>The hats denote bias-corrected moments. At t = 1 these reduce to g₁ and g₁². The learning rate η sets the overall step scale, and ε prevents division by zero.</p>
+              <p class="equation-reference">See Algorithm 1.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>Algorithm 1 specifies the update. Experiments on logistic regression and neural networks compare its learning curves with other stochastic optimizers.</p>
@@ -168,6 +208,15 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>With an L2 penalty, its gradient enters Adam’s moment estimates and is rescaled along with the task gradient. AdamW instead shrinks each weight directly during the update, outside the moment calculation.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Decoupled weight decay</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>θₜ₊₁ = (1 − ηλ)θₜ − ηuₜ</code>
+              </div>
+              <p>Here θ is a parameter, η is the learning rate, λ is the weight decay coefficient, and uₜ is Adam’s adaptive update direction computed from the task gradient.</p>
+              <p>If the adaptive direction is zero, the parameter still shrinks by the factor 1 − ηλ. The decay term bypasses Adam’s moment estimates in this notation.</p>
+              <p class="equation-reference">See Algorithm 2. This uses η for the learning rate.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
@@ -194,6 +243,15 @@
               <h3>How it works</h3>
               <p>A convolution reuses each filter across positions to detect local patterns. Subsampling reduces spatial resolution, and deeper layers combine features into evidence for digit classes. The wider system can train modules against a document-level objective.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>A shared convolutional filter</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>yₖ(i,j) = f(bₖ + ∑(c,u,v) Wₖ(c,u,v) x(c,i+u,j+v))</code>
+              </div>
+              <p>Output map k uses a filter Wₖ over input channels c and offsets u and v, bias bₖ, and activation f. The sum runs over channels connected to that output map.</p>
+              <p>The same filter weights are used at every spatial position (i,j). One filter can therefore respond to a stroke whether it occurs on the left or right of the image.</p>
+              <p class="equation-reference">See the shared-weight convolution in Figure 2. This is simplified notation for one feature map.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>LeNet-5 exploits local connectivity and shared weights. The paper compares digit classifiers and demonstrates a trainable system for reading checks.</p>
@@ -218,6 +276,15 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>A plain block approximates a target mapping directly. A residual block learns a correction F(x) and adds the shortcut input x. A near-zero correction then lets a block start close to an identity mapping.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>The residual block</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>y = F(x; W) + x</code>
+              </div>
+              <p>F is the learned transformation with parameters W. The added x is the identity shortcut when the input and output have matching shapes.</p>
+              <p>If F learns zero, the block passes x through unchanged. The learned branch can focus on the correction the model needs.</p>
+              <p class="equation-reference">See §3.2 and Figure 2.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
@@ -244,6 +311,15 @@
               <h3>How it works</h3>
               <p>The encoder LSTM compresses the source sentence into one state. The decoder conditions on that state and previous target tokens, predicting the next token until an end marker is produced.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Factorizing sequence probability</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>p(y₁,…,yₜ ∣ x) = ∏ⱼ p(yⱼ ∣ y₁,…,yⱼ₋₁, v)</code>
+              </div>
+              <p>The encoder maps source x to state v. The decoder predicts token yⱼ from earlier target tokens and the encoded source. The product covers the target sequence through its end marker.</p>
+              <p>A decoder can produce sentences of different lengths because it assigns a probability to ending at each step.</p>
+              <p class="equation-reference">See §2.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>English-to-French translation experiments show the architecture works at scale. Reversing the source word order improved results by shortening some dependencies the model had to learn.</p>
@@ -268,6 +344,15 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>Queries score keys and the normalized scores weight values. Encoder attention relates source tokens, masked decoder attention restricts access to earlier target tokens, and cross-attention lets the decoder consult source representations.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Scaled dot-product attention</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>Attention(Q,K,V) = softmax(QKᵀ / √dₖ) V</code>
+              </div>
+              <p>Rows of Q, K, and V contain queries, keys, and values. The key dimension is dₖ, and softmax operates over keys for each query.</p>
+              <p>Dot products score which positions matter. Scaling by √dₖ keeps large key vectors from driving softmax toward extremes, and the normalized scores mix the value vectors.</p>
+              <p class="equation-reference">See §3.2.1 and Figure 2.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
@@ -294,6 +379,15 @@
               <h3>How it works</h3>
               <p>Create two random views of each image, encode both, and pass them through a projection head. Train on those projections to favor matching views, then use the encoder representation for downstream evaluation.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>The contrastive objective for a positive pair</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>ℓ(i,j) = −log [ exp(sᵢⱼ/τ) / ∑ₖ≠ᵢ exp(sᵢₖ/τ) ]</code>
+              </div>
+              <p>Views i and j come from the same image. The score sᵢₖ is cosine similarity between projected representations and τ is a temperature. The denominator includes the positive view and the other candidate views.</p>
+              <p>Reducing the loss makes the other view of the same image more identifiable among candidates. For each positive pair, SimCLR also treats the reverse direction as a training example.</p>
+              <p class="equation-reference">See §2.1 and Figure 2.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>SimCLR ablations show the importance of augmentation, a nonlinear projection head, and larger batches or longer training. A linear classifier on frozen features measures how much the representations capture.</p>
@@ -318,6 +412,15 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>The encoder predicts parameters of an approximate latent posterior. Express a latent draw as a deterministic function of those parameters and independent noise, then optimize the reconstruction term and the KL penalty together.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>The evidence lower bound</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>ELBO(x) = E_q[log pθ(x ∣ z)] − KL(qφ(z ∣ x) ∥ p(z))</code>
+              </div>
+              <p>The encoder qφ approximates the posterior over latent z given x. The decoder pθ assigns likelihood to x given z. The expectation is over the approximate posterior and p(z) is the latent prior.</p>
+              <p>The first term rewards explaining x. The second penalizes divergence from the prior. For a Gaussian encoder, sampling z = μ + σ ⊙ ε with standard normal ε lets gradients flow through μ and σ.</p>
+              <p class="equation-reference">See §§2.1–2.4.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
@@ -344,6 +447,16 @@
               <h3>How it works</h3>
               <p>Sample noise, map it through the generator, and train the discriminator on real and generated examples. The generator uses the discriminator’s gradients to make its own outputs harder to distinguish.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>The minimax game</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>min_G max_D V(D,G)</code>
+                <code>V(D,G) = E_data[log D(x)] + E_z[log(1 − D(G(z)))]</code>
+              </div>
+              <p>D outputs the probability that an input is real. G maps a noise draw z to a sample. E_data averages over real examples and E_z averages over noise draws.</p>
+              <p>D maximizes both terms by assigning high scores to real examples and low scores to generated ones. G tries to fool D. The paper also describes a generator objective with stronger early gradients.</p>
+              <p class="equation-reference">See §3 and Algorithm 1.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>Under idealized assumptions, the authors show that the minimax objective is optimized when the generator matches the data distribution. Image experiments illustrate what the training procedure can produce in practice.</p>
@@ -368,6 +481,15 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>Define a forward process that gradually mixes in Gaussian noise. Train one time-conditioned predictor using clean examples, sampled noise levels, and the noise that was added. Use the predictor repeatedly during generation.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Noising a clean example in one step</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>xₜ = √ᾱₜ x₀ + √(1 − ᾱₜ) ε,    ε ∼ N(0,I)</code>
+              </div>
+              <p>x₀ is clean data and ᾱₜ is the cumulative retained signal fraction. The noise draw ε is standard Gaussian. The notation is aligned with the original DDPM paper.</p>
+              <p>Sampling ε produces a training input at any chosen noise level without generating all preceding steps. The exact ε used to build xₜ is available as a training target.</p>
+              <p class="equation-reference">See the forward noising and training derivation.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>The derivation</h3>
@@ -394,6 +516,15 @@
               <h3>How it works</h3>
               <p>Instead of reconstructing a clean image in one pass, estimate the noise present at each timestep. Use this estimate to parameterize a reverse transition and iterate those transitions from Gaussian noise.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Training to predict the added noise</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>L_simple = Eₓ₀,ₜ,ε [‖ε − εθ(xₜ,t)‖²]</code>
+              </div>
+              <p>x₀ is clean data, t is a sampled timestep, ε is the Gaussian noise used to construct xₜ, and εθ is the model’s noise prediction.</p>
+              <p>The squared error trains one network across noise levels. During generation, the learned prediction helps define each reverse transition, starting from Gaussian noise.</p>
+              <p class="equation-reference">See Eq. 14 and Algorithms 1–2.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>The authors connect a weighted variational objective to denoising score matching, compare training objectives, and report sample quality on image benchmarks.</p>
@@ -418,6 +549,15 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>Group predictions by confidence and compare average confidence with accuracy in each group. Fit one temperature on held-out data to soften or sharpen logits before converting them to probabilities.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Temperature scaling</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>p̂ₖ = exp(zₖ/T) / ∑ⱼ exp(zⱼ/T)</code>
+              </div>
+              <p>The z values are logits and T is a positive scalar fitted to held-out data. The formula gives the calibrated probability for class k.</p>
+              <p>When T exceeds 1, the distribution softens. The top-scoring class stays the same because scaling all logits by the same positive factor preserves their order.</p>
+              <p class="equation-reference">See the Temperature Scaling subsection.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
@@ -444,6 +584,15 @@
               <h3>How it works</h3>
               <p>Train uncertainty methods on a reference distribution, then evaluate them on inputs that depart from it. Compare changes in both predictive accuracy and probability quality as shift severity increases.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Measuring probability quality under shift</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>NLL = −(1/N) ∑ᵢ log p̂(yᵢ ∣ xᵢ)</code>
+              </div>
+              <p>N is the number of test examples and p̂(yᵢ ∣ xᵢ) is the predicted probability assigned to the true label for input i. This is the mean negative log-likelihood.</p>
+              <p>Confident mistakes incur a large penalty because the model assigns little probability to the actual outcome. Reporting NLL at increasing shift levels exposes failure that top-class accuracy alone can miss.</p>
+              <p class="equation-reference">See the paper’s evaluation of predictive uncertainty.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>The authors benchmark methods across increasing shift severity. Deep ensembles generally held up well in their comparisons, while post-hoc temperature scaling offered limited help under strong shift.</p>
@@ -469,6 +618,15 @@
               <h3>How it works</h3>
               <p>Document intended and excluded uses, evaluation data, test conditions, metrics, ethical considerations, and caveats. Include disaggregated results so readers can inspect variation across relevant populations or conditions.</p>
             </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>Example metric for a model card</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>FPR(g) = FP(g) / [FP(g) + TN(g)]</code>
+              </div>
+              <p>For group g, FP counts actual negatives labeled positive and TN counts actual negatives labeled negative. The rate is defined when group g has at least one actual negative.</p>
+              <p>This illustrative metric shows what disaggregated reporting looks like. Two groups can have different false positive rates even when the model’s overall accuracy looks strong. Report the test conditions and group sizes alongside the rates.</p>
+              <p class="equation-reference">See the Evaluation and Quantitative Analyses discussion. The equation is an illustration of the framework.</p>
+            </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>
               <p>The authors propose a reporting template and illustrate it with model cards for two classifiers, showing how disaggregated results can make performance differences visible.</p>
@@ -493,6 +651,16 @@
             <section class="paper-slide" data-label="Method">
               <h3>How it works</h3>
               <p>Use recent game frames as input to a CNN that outputs one Q-value per action. Store transitions and sample them for training. A Q-learning target combines the reward with the best estimated future action value for nonterminal states.</p>
+            </section>
+            <section class="paper-slide" data-label="Equation">
+              <h3>A temporal-difference target from replay</h3>
+              <div class="equation-display" tabindex="0" role="group" aria-label="Equation">
+                <code>y = r                                 (terminal)</code>
+                <code>y = r + γ maxₐ′ Q(s′,a′;θ)   (otherwise)</code>
+              </div>
+              <p>A stored transition contains state s, action a, reward r, and next state s′. The discount γ weights the next state’s estimated return. Q(s,a;θ) is trained toward target y.</p>
+              <p>When the game ends, the target includes only the observed reward. Otherwise it also estimates the value of the best available next action.</p>
+              <p class="equation-reference">See Algorithm 1 in the 2013 paper.</p>
             </section>
             <section class="paper-slide" data-label="Evidence">
               <h3>What supports the claim</h3>

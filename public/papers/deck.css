@@ -36,7 +36,7 @@
 
 .deck-stages {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-bottom: 1px solid var(--line);
 }
 
@@ -95,4 +95,24 @@
   .deck-controls, .deck-footer { padding-inline: 14px; }
   .deck-footer { grid-template-columns: 1fr 1fr; }
   #slide-status { grid-area: 1 / 1 / 2 / -1; justify-self: start; }
+}
+
+.equation-display {
+  display: grid;
+  gap: 10px;
+  max-width: 100%;
+  padding: 16px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  background: var(--bg);
+}
+.equation-display code {
+  font: 1rem/1.6 var(--mono);
+  white-space: pre;
+}
+.paper-slide .equation-reference { color: var(--muted); font-size: 14px; }
+@media (max-width: 380px) {
+  .deck-stages button { font-size: 13px; }
 }
